@@ -1,0 +1,23 @@
+# Build artifacts
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Storage (runtime data)
+storage/
+
+# CodeQL local
+codeql-db/
+
+# Environment
+.env
+*.local
+.claude/

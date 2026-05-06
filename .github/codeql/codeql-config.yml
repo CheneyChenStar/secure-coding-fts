@@ -1,0 +1,17 @@
+name: "FTS Security Scanning Config"
+
+disable-default-queries: false
+
+queries:
+  - uses: security-extended
+  - uses: security-and-quality
+
+paths:
+  - src
+  - include
+
+paths-ignore:
+  - tests/**
+  - fixed/**
+  - build/**
+  - third_party/**

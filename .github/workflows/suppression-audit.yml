@@ -1,0 +1,49 @@
+name: "Audit CodeQL Suppressions"
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-suppressions:
+    name: Check for Unauthorized Suppressions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for suppression comments
+        run: |
+          echo "=== Scanning for CodeQL suppression comments ==="
+
+          # 检测 lgtm 抑制注释
+          SUPPRESSIONS=$(grep -rn "lgtm\[" src/ include/ 2>/dev/null || true)
+
+          if [ -n "$SUPPRESSIONS" ]; then
+            echo ""
+            echo "============================================================="
+            echo " BLOCKED: CodeQL suppression comments found in src/ or include/"
+            echo ""
+            echo "$SUPPRESSIONS"
+            echo ""
+            echo " Suppression comments are NOT allowed in production code."
+            echo " If this is a legitimate false positive:"
+            echo "   1. File an issue with label 'security-review'"
+            echo "   2. Get approval from the security team"
+            echo "   3. Only then can you add a suppression with a ticket reference"
+            echo "============================================================="
+            exit 1
+          fi
+
+          echo "No unauthorized suppressions found."
+
+      - name: Check for lgtm.yml modifications
+        run: |
+          if git diff --name-only "origin/main" 2>/dev/null | grep -q "lgtm.yml"; then
+            echo ""
+            echo "============================================================="
+            echo " WARNING: .lgtm.yml modification detected."
+            echo " This requires manual security team review."
+            echo "============================================================="
+          fi
