@@ -1,5 +1,5 @@
 CC       = gcc
-CFLAGS   = -std=c99 -Wall -Wextra -Werror \
+CFLAGS   = -std=gnu99 -Wall -Wextra -Werror \
            -fstack-protector-strong -D_FORTIFY_SOURCE=2 \
            -fPIE -Wformat=2 -Wformat-security
 # macOS doesn't support -z relro/now (ELF-only)
